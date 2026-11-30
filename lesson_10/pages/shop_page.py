@@ -15,6 +15,13 @@ class LoginPage:
 
     @allure.step("Авторизоваться под standard_user {username} - {password}")
     def login(self, username: str, password: str) -> "LoginPage":
+        """Авторизует пользователя на сайте.
+        Заполняет поля логина и пароля и нажимает кнопку входа.
+        :param username: логин пользователя
+        :param password: пароль пользователя
+        :return: экземпляр текущей страницы для цепочки вызовов
+        :rtype: LoginPage
+        """
         username_field = self.wait.until(
             EC.visibility_of_element_located(self.USERNAME))
         username_field.clear()
@@ -42,11 +49,15 @@ class MainPage:
 
     @allure.step("Добавьте в корзину три товара {product_locator}")
     def add_to_cart(self, product_locator: tuple) -> None:
+        """Добавляет товар в корзину по переданному локатору.
+        :param product_locator: локатор кнопки добавления товара
+        """
         button = self.driver.find_element(*product_locator)
         button.click()
 
     @allure.step("Перейти в корзину")
     def go_to_cart(self) -> None:
+        """Открывает страницу корзины, нажимая на иконку корзины."""
         cart_btn = self.driver.find_element(*self.CART_CONTAINER)
         cart_btn.click()
 
@@ -59,6 +70,10 @@ class CartPage:
 
     @allure.step("Перейдите к оформлению")
     def checkout(self) -> "CartPage":
+        """Нажимает кнопку перехода к оформлению заказа.
+        :return: экземпляр текущей страницы для цепочки вызовов
+        :rtype: CartPage
+        """
         checkout_btn = self.wait.until(
             EC.element_to_be_clickable(self.CHECKOUT_BUTTON))
         checkout_btn.click()
@@ -77,6 +92,11 @@ class CheckoutPage:
 
     @allure.step("Заполните форму {first_name} - {last_name} - {postal_code}")
     def fill_form(self, first_name: str, last_name: str, postal_code: str) -> None:
+        """Заполняет форму оформления заказа и переходит к обзору заказа.
+        :param first_name: имя покупателя
+        :param last_name: фамилия покупателя
+        :param postal_code: почтовый индекс
+        """
         first_name = self.driver.find_element(
             *self.FIRST_NAME).send_keys(first_name)
         last_name = self.driver.find_element(
@@ -87,6 +107,10 @@ class CheckoutPage:
 
     @allure.step("Прочитайте итоговую стоимость")
     def verify_total(self) -> str:
+        """Считывает итоговую стоимость заказа со страницы обзора.
+        :return: текст элемента итоговой суммы, например 'Total: $58.29'
+        :rtype: str
+        """
         total_element = self.wait.until(
             EC.visibility_of_element_located(self.TOTAL))
         return total_element.text
